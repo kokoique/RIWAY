@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工藤朋子グループ - RIWAY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #ffffff;
+            color: #1a1a1a;
+            padding: 50px 30px;
+            text-align: center;
+            border-bottom: 3px solid #d4af37;
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            color: #666;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .accordion-item {
+            margin-bottom: 20px;
+            border: 2px solid #e8e8e8;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .accordion-item:hover {
+            border-color: #d4af37;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+        
+        .accordion-header {
+            background: #ffffff;
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background 0.3s ease;
+            position: relative;
+        }
+        
+        .accordion-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #d4af37 0%, #f4d03f 100%);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-header:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .accordion-header:hover {
+            background: #fafafa;
+        }
+        
+        .accordion-header.active {
+            background: #fafafa;
+        }
+        
+        .accordion-header.active::before {
+            transform: scaleX(1);
+        }
+        
+        .accordion-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+        
+        .accordion-number {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #1a1a1a;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .accordion-text {
+            flex: 1;
+        }
+        
+        .accordion-text h2 {
+            font-size: 1.5em;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+        
+        .accordion-text p {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .accordion-icon {
+            font-size: 1.5em;
+            color: #d4af37;
+            transition: transform 0.3s ease;
+        }
+        
+        .accordion-icon.active {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: #fafafa;
+        }
+        
+        .accordion-content.active {
+            max-height: 5000px;
+        }
+        
+        .accordion-inner {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-icon {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #1a1a1a;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .subsection {
+            background: #ffffff;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            border: 2px solid #e8e8e8;
+        }
+        
+        .subsection-title {
+            font-size: 1.2em;
+            color: #d4af37;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        
+        .info-box {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 3px solid #d4af37;
+        }
+        
+        .bank-info {
+            background: linear-gradient(135deg, #fff9e6 0%, #fef5d4 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px solid #d4af37;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #1a1a1a;
+            display: inline-block;
+        }
+        
+        .task-card {
+            background: #ffffff;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            border-left: 5px solid #d4af37;
+            border: 2px solid #e8e8e8;
+        }
+        
+        .task-title {
+            font-size: 1.2em;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-number {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #1a1a1a;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+        }
+        
+        .link-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #1a1a1a;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin: 8px 8px 8px 0;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 0.9em;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+        }
+        
+        .warning {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 2px solid #d4af37;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+            line-height: 1.8;
+        }
+        
+        .link-section {
+            background: #ffffff;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 2px solid #e8e8e8;
+        }
+        
+        .link-section-title {
+            font-size: 1.5em;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .link-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .link-item {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e8e8e8;
+            transition: all 0.3s ease;
+        }
+        
+        .link-item:hover {
+            border-color: #d4af37;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+        
+        .link-item h3 {
+            font-size: 1.1em;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .link-item-icon {
+            font-size: 1.4em;
+        }
+        
+        .video-item-card {
+            background: #ffffff;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            border: 2px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .video-item-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+        
+        .video-number-large {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: #1a1a1a;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .video-item-card h4 {
+            flex: 1;
+            color: #1a1a1a;
+            font-size: 1.1em;
+        }
+        
+        footer {
+            background: #fafafa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 3px solid #d4af37;
+        }
+        
+        footer p {
+            margin: 5px 0;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .accordion-header {
+                padding: 20px;
+            }
+            
+            .accordion-inner {
+                padding: 20px;
+            }
+            
+            .accordion-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1em;
+            }
+            
+            .accordion-text h2 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>工藤朋子グループ</h1>
+            <p>RIWAY スタートガイド</p>
+        </header>
+        
+        <div class="content">
+            <!-- ①登録方法 -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="accordion-title">
+                        <div class="accordion-number">①</div>
+                        <div class="accordion-text">
+                            <h2>登録方法</h2>
+                            <p>個人・法人登録に必要な書類と情報</p>
+                        </div>
+                    </div>
+                    <div class="accordion-icon">▼</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-inner">
+                        <div class="section">
+                            <h3 class="section-title">
+                                <span class="section-icon">👤</span>
+                                個人登録
+                            </h3>
+                            
+                            <div class="subsection">
+                                <h4 class="subsection-title">① ご本人様確認書類</h4>
+                                <div class="info-box">
+                                    <p>以下のいずれかをご提出ください：</p>
+                                    <ul>
+                                        <li><strong>運転免許証</strong>の裏表写真</li>
+                                        <li>または<strong>パスポート</strong>の写真</li>
+                                        <li>海外の方は<strong>外国人登録証</strong>（裏表）</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="subsection">
+                                <h4 class="subsection-title">② 登録に必要な情報</h4>
+                                <div class="info-box">
+                                    <p>下記の情報をご提供ください：</p>
+                                    <ul>
+                                        <li>名前（ふりがな）</li>
+                                        <li>ニックネーム</li>
+                                        <li>住所（郵便番号）</li>
+                                        <li>生年月日（西暦）</li>
+                                        <li>携帯電話番号</li>
+                                        <li>メールアドレス</li>
+                                        <li>銀行口座情報</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="subsection">
+                                <h4 class="subsection-title">③ お支払い方法</h4>
+                                <div class="info-box">
+                                    <p><strong>振り込み</strong>と<strong>クレジットカード</strong>がございます。</p>
+                                </div>
+                                
+                                <div class="bank-info">
+                                    <strong>《Riway japan 振込先》</strong><br><br>
+                                    みずほ銀行<br>
+                                    赤坂支店<br>
+                                    普通口座<br>
+                                    <span class="highlight">2358503</span>
+                                </div>
+                            </div>
+                            
+                            <div class="subsection">
+                                <h4 class="subsection-title">④ 商品の選択</h4>
+                                <div class="info-box">
+                                    <p><strong>プラセンタ（サプリ）、化粧水、パック</strong>のどれにされますか？</p>
+                                    <p style="margin-top: 10px;">※商品は<strong>会社受取</strong>or<strong>郵送</strong>どちらにされますか？</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="section">
+                            <h3 class="section-title">
+                                <span class="section-icon">🏢</span>
+                                法人登録
+                            </h3>
+                            
+                            <div class="subsection">
+                                <h4 class="subsection-title">必要書類</h4>
+                                <div class="info-box">
+                                    <ul>
+                                        <li><strong>登記簿謄本</strong>のお写真（期限内のもの）</li>
+                                        <li><strong>免許証</strong> 表裏のお写真</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="subsection">
+                                <h4 class="subsection-title">必要情報</h4>
+                                <div class="info-box">
+                                    <ul>
+                                        <li>会社法人登録番号</li>
+                                        <li>名前（ふりがな）</li>
+                                        <li>住所（郵便番号）</li>
+                                        <li>生年月日（西暦）</li>
+                                        <li>携帯電話番号</li>
+                                        <li>アカウントの種類</li>
+                                        <li>商品名（プラセンタ、化粧水、パックのどれか）</li>
+                                        <li>※商品は会社受取or郵送どちらにされますか？</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <a href="https://photos.app.goo.gl/AGGrK7YwEmSxHXbS8" class="link-button" target="_blank">📹 Web登録の動画を見る</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ②登録後タスク -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="accordion-title">
+                        <div class="accordion-number">②</div>
+                        <div class="accordion-text">
+                            <h2>登録後タスク</h2>
+                            <p>登録完了後に進める7つのタスク</p>
+                        </div>
+                    </div>
+                    <div class="accordion-icon">▼</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-inner">
+                        <p style="margin-bottom: 25px; font-size: 1.1em; color: #666; text-align: center;">
+                            RIWAY スターターシステム<br>
+                            〜登録完了後、迷わず進めるタスク〜
+                        </p>
+                        
+                        <div class="task-card">
+                            <h3 class="task-title">
+                                <span class="task-number">☑️ TASK 1</span>
+                                登録完了の確認
+                            </h3>
+                            <p>ご登録が完了致しました。</p>
+                            <p>この貴重な権利を、一緒に有効活用できるよう全力でサポートさせて頂きます。</p>
+                            <div class="info-box">
+                                <p><strong>◆会員番号（JP）は『JP＿＿＿＿』です。</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="task-card">
+                            <h3 class="task-title">
+                                <span class="task-number">☑️ TASK 2</span>
+                                ウェルカムコールの受電
+                            </h3>
+                            <p>明日〜明後日にRIWAY社よりご登録完了のお電話が入ります。</p>
+                            <div class="info-box">
+                                <p>📞 ウェルカムコール番号：<span class="highlight">06-6125-5006</span></p>
+                                <p style="margin-top: 10px;">※ご対応をお願いします。</p>
+                                <p>※受電後、登録が正式に確定します。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="task-card">
+                            <h3 class="task-title">
+                                <span class="task-number">☑️ TASK 3</span>
+                                パスワード設定（必須）
+                            </h3>
+                            <p>下記URLからログインし、パスワード①と②の設定 → サイン入力まで完了してください。</p>
+                            
+                            <a href="https://web.riway.com" class="link-button" target="_blank">🌐 ログインURL</a>
+                            
+                            <div class="info-box">
+                                <p><strong>🔐 設定するもの</strong></p>
+                                <ul>
+                                    <li><strong>パスワード①</strong>：WEBログイン用</li>
+                                    <li><strong>パスワード②</strong>：ウォレット送金/出金時用</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="warning">
+                                <p>※JP番号と登録時にご提出いただいた身分証明書の番号でログイン</p>
+                                <p>※設定後、再ログイン → サインを手書き入力</p>
+                                <p><strong>※この作業が完了しないと発送できません。</strong></p>
+                            </div>
+                        </div>
+                        
+                        <div class="task-card">
+                            <h3 class="task-title">
+                                <span class="task-number">☑️ TASK 4</span>
+                                コンプライアンステスト（必須）
+                            </h3>
+                            <p>JP番号＋初期パスワード「0000」でログインして、コンプライアンステスト「e-LEARNING」を受講ください。</p>
+                            
+                            <a href="https://cloudnetservice.com/R7DN1/RIWAY/Compliance/" class="link-button" target="_blank">🌐 テストURL</a>
+                            
+                            <div class="info-box">
+                                <p>※10〜15分で完了します。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="task-card">
+                            <h3 class="task-title">
+                                <span class="task-number">☑️ TASK 5</span>
+                                情報共有LINEに参加（team STAR）
+                            </h3>
+                            <p>公式LINE＠で情報/サポートをお届けします。</p>
+                            <p>↓こちらをタップして追加してください。</p>
+                            
+                            <a href="https://lin.ee/YPbHyLX" class="link-button" target="_blank">📱 LINEに参加</a>
+                        </div>
+                        
+                        <div class="task-card">
+                            <h3 class="task-title">
+                                <span class="task-number">☑️ TASK 6</span>
+                                セミナー・イベント情報を受け取る
+                            </h3>
+                            <p>TimeTreeに登録し、グループカレンダーに参加します。</p>
+                            
+                            <a href="https://timetr.ee/dl/inv" class="link-button" target="_blank">① アプリDL</a>
+                            <a href="https://timetr.ee/s/qoeW4jptcX7ccTprACj3xh1n9WKAYx1Q?from=copy" class="link-button" target="_blank">② グループ参加</a>
+                            
+                            <div class="info-box">
+                                <p>※URLが開かない場合はお手数ですがご連絡ください。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="task-card">
+                            <h3 class="task-title">
+                                <span class="task-number">☑️ TASK 7</span>
+                                スタート準備
+                            </h3>
+                            <p>あなたの活動の土台をつくります。</p>
+                            
+                            <div class="info-box">
+                                <ul>
+                                    <li>得意なことを書き出す</li>
+                                    <li>達成したい目標を明確にする</li>
+                                    <li>収入目標 / ライフプラン</li>
+                                    <li>リストアップ（20人）</li>
+                                    <li>1〜3ヶ月の行動計画</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="warning">
+                                <p><strong>※ 必ず紹介者、アップラインと一緒に行ってください</strong></p>
+                                <p>※NDO（6つのステップ）参照</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ③NDO動画 -->
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="accordion-title">
+                        <div class="accordion-number">③</div>
+                        <div class="accordion-text">
+                            <h2>NDO動画</h2>
+                            <p>初心者でも最速で結果を出せる10本の動画</p>
+                        </div>
+                    </div>
+                    <div class="accordion-icon">▼</div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-inner">
+                        <p style="margin-bottom: 25px; font-size: 1.1em; color: #666; text-align: center;">
+                            初心者でも最速で結果を出せるように<br>
+                            NDOを順番に視聴してください（全部で10本）
+                        </p>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">①</div>
+                            <h4>なぜダイレクトセリングなのか</h4>
+                            <a href="https://youtu.be/bMTBii5VNOY?si=62Dz6APN4mCVookS" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">②</div>
+                            <h4>2つの懸念</h4>
+                            <a href="https://youtu.be/AtDJkxhrDl8?si=fVvyy_YYskt6IZZY" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">③</div>
+                            <h4>3つの秘訣</h4>
+                            <a href="https://youtu.be/Y5MVphveIDc?si=vFUcUnWG1_0HNEvC" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">④</div>
+                            <h4>4つの条件</h4>
+                            <a href="https://youtu.be/JIoJrBdDJ7M?si=om5eL-ZEz0bm8_aB" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">⑤</div>
+                            <h4>5つの原則</h4>
+                            <a href="https://youtu.be/-UnUAI-37nM?si=RXE1athqXSgP8gM8" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">⑥</div>
+                            <h4>6つのステップ</h4>
+                            <a href="https://youtu.be/ftWoWcMtf_o?si=cGBVqK2HBreDY0YP" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">⑦</div>
+                            <h4>7つのタスク</h4>
+                            <a href="https://youtu.be/psMJrhpsVd4?si=E9ROLkK5QyXwSmAo" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">⑧</div>
+                            <h4>2年でチームエリートペガサスになるには</h4>
+                            <a href="https://youtu.be/Og9GcU_BkaU?si=aG9d_CLTDNm7DCZu" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">⑨</div>
+                            <h4>縦掘りをするには</h4>
+                            <a href="https://youtu.be/lIvmdOtOry0?si=JsSKXKfq1kyy1hcu" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                        
+                        <div class="video-item-card">
+                            <div class="video-number-large">⑩</div>
+                            <h4>夢を叶えるのにふさわしい場所</h4>
+                            <a href="https://youtu.be/fxbbfS_1agc?si=7wqKiDVlbqQNruD8" class="link-button" target="_blank">📹 動画を見る</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 重要リンク -->
+            <div class="link-section">
+                <h2 class="link-section-title">重要リンク</h2>
+                <div class="link-grid">
+                    <div class="link-item">
+                        <h3><span class="link-item-icon">📚</span>e-Learning</h3>
+                        <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">コンプライアンステスト</p>
+                        <a href="https://cloudnetservice.com/R7DN1/RIWAY/Compliance/" class="link-button" target="_blank">テストへ</a>
+                    </div>
+                    
+                    <div class="link-item">
+                        <h3><span class="link-item-icon">💬</span>グループLINE</h3>
+                        <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">team STAR公式LINE</p>
+                        <a href="https://lin.ee/YPbHyLX" class="link-button" target="_blank">LINEに参加</a>
+                    </div>
+                    
+                    <div class="link-item">
+                        <h3><span class="link-item-icon">📅</span>タイムツリー</h3>
+                        <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">イベント情報を受け取る</p>
+                        <a href="https://timetr.ee/dl/inv" class="link-button" target="_blank">アプリDL</a>
+                        <p style="font-size: 0.85em; color: #999; margin-top: 10px;">※ダウンロード後、招待コードをおくりますので、ご紹介者に確認下さい。</p>
+                    </div>
+                    
+                    <div class="link-item">
+                        <h3><span class="link-item-icon">📱</span>成正アプリ</h3>
+                        <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">公式アプリダウンロード</p>
+                        <a href="https://web.riway.com/ja/download-app/" class="link-button" target="_blank">ダウンロード</a>
+                    </div>
+                    
+                    <div class="link-item">
+                        <h3><span class="link-item-icon">🌐</span>公式HP</h3>
+                        <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">RIWAY公式サイト</p>
+                        <a href="https://web.riway.com/home/" class="link-button" target="_blank">HPへ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p style="font-weight: bold; font-size: 1.1em; color: #1a1a1a;">工藤朋子グループ - RIWAY</p>
+            <p style="margin-top: 10px;">ご不明な点がございましたら、お気軽にお問い合わせください。</p>
+        </footer>
+    </div>
+    
+    <script>
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.accordion-icon');
+            const isActive = content.classList.contains('active');
+            
+            // すべてのアコーディオンを閉じる
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                c.classList.remove('active');
+            });
+            document.querySelectorAll('.accordion-header').forEach(h => {
+                h.classList.remove('active');
+            });
+            document.querySelectorAll('.accordion-icon').forEach(i => {
+                i.classList.remove('active');
+            });
+            
+            // クリックされたアコーディオンが閉じていた場合は開く
+            if (!isActive) {
+                content.classList.add('active');
+                header.classList.add('active');
+                icon.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
